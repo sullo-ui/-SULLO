@@ -14,43 +14,45 @@ const GOLD_LINE = 'rgba(201,168,76,0.30)'
 const GOLD_DIM  = 'rgba(201,168,76,0.08)'
 
 const TABS = [
-  { label:'전체',  value:''     },
-  { label:'전통주', value:'전통주' },
-  { label:'와인',  value:'와인'  },
+  { label:'전체',   value:''      },
+  { label:'와인',   value:'와인'   },
+  { label:'샴페인', value:'샴페인' },
   { label:'위스키', value:'위스키' },
-  { label:'사케',  value:'사케'  },
+  { label:'전통주', value:'전통주' },
+  { label:'막걸리', value:'막걸리' },
+  { label:'사케',   value:'사케'   },
   { label:'리큐르', value:'리큐르' },
 ] as const
 
 const FM_KEYS = [
-  'sweetness','vivid','body','texture','carbon',
-  'warmth','mood','complex','finish','season',
+  'sweetness','vibrancy','body','texture','bubble',
+  'warmth','mood','complexity','finish','season',
 ] as const
 type FmKey = (typeof FM_KEYS)[number]
 
 const FM_LABELS: Record<FmKey, string> = {
-  sweetness:'단맛결', vivid:'생동감', body:'무게감', texture:'질감',
-  carbon:'탄산감',   warmth:'온기',  mood:'기분결', complex:'복잡도',
-  finish:'여운',     season:'계절감',
+  sweetness:'단맛결', vibrancy:'생동감', body:'무게감', texture:'질감',
+  bubble:'탄산감',    warmth:'온기',     mood:'기분결', complexity:'복잡도',
+  finish:'여운',      season:'계절감',
 }
 const FM_DESC_KO: Record<FmKey, string> = {
   sweetness:'단맛의 강도와 드라이함을 나타냅니다.',
-  vivid:'생동감 있는 산미와 부드러움의 균형입니다.',
+  vibrancy:'생동감 있는 산미와 부드러움의 균형입니다.',
   body:'입 안에서 느껴지는 무게감을 측정합니다.',
   texture:'실키한 질감에서 떫음의 정도입니다.',
-  carbon:'탄산의 유무와 강도입니다.',
+  bubble:'탄산의 유무와 강도입니다.',
   warmth:'알코올과 숙성에서 오는 온기입니다.',
   mood:'음용 시 분위기의 차분함과 활기입니다.',
-  complex:'향미의 복잡성과 레이어 수입니다.',
+  complexity:'향미의 복잡성과 레이어 수입니다.',
   finish:'여운의 길이와 깔끔함입니다.',
   season:'어울리는 계절감입니다.',
 }
 const FM_RANGE: Record<FmKey, [string, string]> = {
-  sweetness:['Dry','Sweet'],     vivid:['Smooth','Tangy'],
-  body:['Light','Heavy'],        texture:['Silky','Astringent'],
-  carbon:['Still','Sparkling'],  warmth:['Cool','Warm'],
-  mood:['Calm','Excited'],       complex:['Simple','Complex'],
-  finish:['Clean','Long'],       season:['Summer','Winter'],
+  sweetness:['Dry','Sweet'],      vibrancy:['Smooth','Tangy'],
+  body:['Light','Heavy'],         texture:['Silky','Astringent'],
+  bubble:['Still','Sparkling'],   warmth:['Cool','Warm'],
+  mood:['Calm','Excited'],        complexity:['Simple','Complex'],
+  finish:['Clean','Long'],        season:['Summer','Winter'],
 }
 
 type FmData = Partial<Record<FmKey, number>>
